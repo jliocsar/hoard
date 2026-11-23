@@ -114,6 +114,8 @@ full command list, the exit codes and the pull → edit → push loop.
 `bun run deploy` runs [scripts/deploy.sh](scripts/deploy.sh). It targets an
 [exe.dev](https://exe.dev) VM: it installs Bun and creates a `hoard` user if they're
 missing, rsyncs the source, copies `apps/web/.env` to `/etc/hoard/env`, builds, and
-restarts [deploy/hoard.service](deploy/hoard.service). Set `HOARD_HOST` to point it
+restarts [deploy/hoard.service](deploy/hoard.service). The VM itself is declared in
+[infra/alchemy.run.ts](infra/alchemy.run.ts) (alchemy + alchemy-exe-dev; `cd infra && bun run plan`).
+Set `HOARD_HOST` to point it
 at your own VM. Any box that can run Bun behind an HTTPS proxy works too. The login
 rate limit trusts the last `X-Forwarded-For` entry, so the proxy has to append it.

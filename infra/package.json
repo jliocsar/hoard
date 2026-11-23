@@ -1,0 +1,15 @@
+{
+  "name": "hoard-infra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "plan": "alchemy plan --stage prod",
+    "deploy": "alchemy deploy --stage prod"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.1.5",
+    "alchemy": "2.0.0-beta.87",
+    "alchemy-exe-dev": "git+ssh://git@github.com/jliocsar/alchemy-exe-dev.git#v0.1.0",
+    "effect": "4.1.5"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "updated",
+  "fqn": "Hoard",
+  "logicalId": "Hoard",
+  "instanceId": "b1d7662e09ba6cafd847786680b92f6a",
+  "resourceType": "Exe.Vm",
+  "props": {
+    "name": "jc-hoard",
+    "tags": [
+      "hoard",
+      "work"
+    ],
+    "public": true,
+    "port": 8000
+  },
+  "attr": {
+    "name": "jc-hoard",
+    "image": "boldsoftware/exeuntu",
+    "status": "running",
+    "region": "nyc",
+    "httpsUrl": "https://jc-hoard.exe.xyz",
+    "sshDest": "jc-hoard.exe.xyz",
+    "tags": [
+      "hoard",
+      "work"
+    ],
+    "cpu": 2,
+    "memoryGb": 8,
+    "diskGb": 25,
+    "public": true,
+    "port": 8000
+  },
+  "bindings": [],
+  "providerVersion": 0,
+  "downstream": [],
+  "removalPolicy": "destroy"
+}

@@ -13,7 +13,14 @@
     "suspicious": "error",
     "pedantic": "error"
   },
-  "ignorePatterns": ["**/*.d.ts", "**/dist/**", "**/public/**", ".agents/**", ".claude/**"],
+  "ignorePatterns": [
+    "**/*.d.ts",
+    "**/dist/**",
+    "**/public/**",
+    ".agents/**",
+    ".claude/**",
+    "infra/**"
+  ],
   "jsPlugins": ["@jliocsar/begone-slop"],
   "rules": {
     "no-restricted-imports": [
