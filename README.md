@@ -17,6 +17,8 @@ so coding agents can read and write it too.
 - **Links and tags.** `[text](@slug)` links any entry to any other. Tags are flat labels
   for filtering.
 - **Archive, not delete.** Only archived entries can be deleted, and only from the web UI.
+- **Public refs.** `/r/42` resolves a short link from a printed book through one note
+  you choose, and can hand it to your laptop to open.
 - Installable as a PWA. Hourly database backups go to the bucket.
 
 ## How it works
@@ -86,6 +88,13 @@ bun run dev                              # http://localhost:3123
 Optional: `PORT` (default `3123`), `DATABASE_PATH` (default `app.db`),
 `BACKUP_ENABLED` and `PUBLIC_ORIGIN` (e.g. `https://hoard.example.com`; share links and
 the Google redirect URI use it instead of the `Host` header).
+
+Public refs (`/r`, [SPEC §8.1](SPEC.md#81-public-refs)) are off until `REFS_SLUG` is set:
+
+| Variable      | What it is                                                                                      |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| `REFS_SLUG`   | Slug of the one note whose `- R-042 https://… title` lines are the refs. Read without a session |
+| `REFS_OPENER` | Optional https origin, e.g. `https://laptop.tailnet.ts.net:8443`. `/r/:n` asks its `/open/:n`   |
 
 Checks:
 

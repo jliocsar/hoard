@@ -246,10 +246,11 @@ rename, no manage screen: a tag exists while at least one entry carries it.
 | `/e/:slug`                                 | session           | Entry page. Type comes from the row.              |
 | `/a/:slug`                                 | session           | Artifact → 302 to a short-lived signed Tigris URL |
 | `/s/:token`                                | none              | Shared artifact → 302 to a signed URL             |
+| `/r` `/r/:n`                               | none              | Public refs for the printed study book (§8.1)     |
 | `/api/…`                                   | session or bearer | JSON over the service layer; the CLI's API        |
 
-Every route except `/login`, `/logout`, `/s/:token` and static assets sits behind
-the session gate: pages 303 to `/login?next=`, `/api` answers 401.
+Every route except `/login`, `/logout`, `/s/:token`, `/r`, `/r/:n` and static assets sits
+behind the session gate: pages 303 to `/login?next=`, `/api` answers 401.
 
 Artifacts are always served from a signed Tigris URL, never proxied through the app
 origin — uploaded `.html` must not run on the same origin as your session cookie.
@@ -293,6 +294,29 @@ stays private and a revoked link dies on the next request.
 (`/s/token`, expiry, `Copy`, revoke `×`) with a pinned `1h 1d 7d ∞` + `New link` row
 at the bottom. Tokens are 128 random bits, base64url. A revoked, expired or archived
 entry's link answers 404. Hard-deleting the entry deletes its links.
+
+### 8.1 Public refs
+
+Short public links for the QR codes in a printed study book. Off unless `REFS_SLUG` names a
+note; that one note is the only thing `/r` ever reads, and it reads it without a session.
+
+- The note's body lists the refs, one per line: `- R-042 https://example.com/x  optional title`.
+  A line that doesn't match exactly is ignored, and so is any URL that isn't `http(s)`. The
+  first line for an id wins.
+- `/r` lists every ref (id, title, link) with a search box. Typing filters the list, Enter
+  opens the first match (an exact id wins). Without JS the box is a GET form, `?q=`, filtered
+  on the server.
+- `/r/:n` takes `42`, `042`, `R-042` or `r42`. An unknown id is a 404 page. With no
+  `REFS_OPENER` a known id is a 302 to its URL.
+- With `REFS_OPENER` (an https origin, e.g. a laptop on the tailnet) a known id is a small page
+  whose script (`/assets/refs.js`) asks `GET {opener}/open/{n}` with a 1.2 s timeout. A 2xx
+  `{"opened":true}` shows "opened on your laptop" and an "open here instead" link; anything
+  else replaces the page with the URL. Without JS a `<noscript>` refresh goes to the URL.
+- Only that page's CSP adds the opener to `connect-src`; nothing else changes. The request
+  sends no credentials and no referrer.
+- The parsed list is cached for 60 s, so an edit to the note shows up within a minute.
+- The printed codes say `HTTPS://JC-HOARD.EXE.XYZ/R/42`. The router matches paths
+  case-insensitively, so `/R/42` is the same route.
 
 ---
 
@@ -508,3 +532,10 @@ live here.
   presign.
 - CLI merge: `git merge-file` exits 0 when clean, 1–127 with that many conflicts, higher
   on failure.
+- Refs opener: Effect's `HttpClient` adds a `traceparent` header by default, which turns the
+  call to the laptop into a CORS preflight. `refs.js` turns tracer propagation off so it stays
+  a simple GET, and the opener only has to answer with `Access-Control-Allow-Origin`.
+- Refs CSP: `SecurityHeaders` picks the policy per request, and only `/r/…` gets the opener
+  in `connect-src`. `isOpenerPath` lowercases first because the router doesn't care about case.
+- A bad `REFS_OPENER` (not a bare https origin) fails the boot rather than switching the opener
+  off quietly.

@@ -27,6 +27,7 @@ import { Entries } from './services/Entries.ts'
 import { Markdown } from './services/Markdown.ts'
 import type { ObjectHead } from './services/ObjectStore.ts'
 import { ObjectStore } from './services/ObjectStore.ts'
+import { Refs } from './services/Refs.ts'
 import { ShareLinks } from './services/ShareLinks.ts'
 
 const PASSWORD = Bun.randomUUIDv7()
@@ -68,7 +69,7 @@ const Storage = Layer.mergeAll(DatabaseLayer, CipherLayer, FakeObjectStore)
 
 const Services = Layer.mergeAll(
   Auth.layer,
-  Markdown.layer.pipe(Layer.provideMerge(Entries.layer)),
+  Layer.mergeAll(Markdown.layer, Refs.layer).pipe(Layer.provideMerge(Entries.layer)),
   ShareLinks.layer,
   FakeCalendar,
 ).pipe(Layer.provideMerge(Storage))
