@@ -16,6 +16,7 @@ import { Entries } from './services/Entries.ts'
 import { Google } from './services/Google.ts'
 import { Markdown } from './services/Markdown.ts'
 import { ObjectStore } from './services/ObjectStore.ts'
+import { Refs } from './services/Refs.ts'
 import { ShareLinks } from './services/ShareLinks.ts'
 
 const EntriesLayer = Entries.layer.pipe(Layer.provideMerge(ObjectStore.layer))
@@ -30,7 +31,7 @@ const Services = Layer.mergeAll(
   Auth.layer,
   SecureRandom.layerWebCrypto,
   Layer.mergeAll(
-    Markdown.layer.pipe(Layer.provideMerge(EntriesLayer)),
+    Layer.mergeAll(Markdown.layer, Refs.layer).pipe(Layer.provideMerge(EntriesLayer)),
     ShareLinks.layer,
     Calendar.layer.pipe(Layer.provideMerge(GoogleLayer)),
     BackupLayer.pipe(Layer.provide(ObjectStore.layer)),

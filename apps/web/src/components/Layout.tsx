@@ -3,7 +3,7 @@ import type { Node } from '@hoard/jsx'
 
 import { Icon } from './Icon.tsx'
 
-const THEME_BOOT = `(() => {
+export const THEME_BOOT = `(() => {
   try {
     const stored = localStorage.getItem('themeMode')
     if (stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
