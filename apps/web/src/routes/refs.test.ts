@@ -280,6 +280,7 @@ describe('REFS_SLUG unset', () => {
           const answer = yield* get(path)
 
           expect(answer.status).toBe(NOT_FOUND)
+          expect(answer.headers['content-type']).toContain('text/plain')
           expect(answer.headers['content-security-policy']).not.toContain(OPENER)
         }
       }),
