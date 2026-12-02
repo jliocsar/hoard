@@ -17,7 +17,7 @@ const SearchParams = Schema.Struct({ q: Schema.optional(Schema.String) })
 
 const NO_STORE = { 'cache-control': 'no-store' }
 
-const off = HttpServerResponse.empty({ status: 404 })
+const off = HttpServerResponse.text('not found', { status: 404 })
 
 const fresh = HttpServerResponse.setHeaders(NO_STORE)
 
