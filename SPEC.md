@@ -399,7 +399,10 @@ markers, unpushed-changes guard).
   It took the lint from 22 s to 3 s on the VM.
 - Git hooks live in `.githooks` and `prepare` points `core.hooksPath` at them; the deploy
   installs with `--ignore-scripts` from a copy with no `.git`, so it never runs that. A Claude
-  Code hook refuses the Bash commands that skip them.
+  Code hook refuses the Bash commands that skip them. Another one lints each file an agent edits
+  and reports at the end of its turn.
+- CI runs the same four gates on every pull request and every push to `main`, from a frozen
+  lockfile.
 - SQLite via `@effect/sql-sqlite-bun`, WAL, forward-only migrations run on boot.
 - One exe.dev VM (`jc-hoard`, https://jc-hoard.exe.xyz, public), always-on. Single
   process: `deploy/hoard.service` runs Bun 1.4.4 on port 8000 (the port exe.dev proxies)
