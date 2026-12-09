@@ -381,7 +381,8 @@ markers, unpushed-changes guard).
 
 ## 10. Stack and ops
 
-- TypeScript 7, Effect 4.1.2. Every Effect package shares one version through the catalog
+- TypeScript 7.1, checked by tsrs (oxc's Rust port) through `effect-tsgo tsrs --noEmit`, since
+  stock tsrs drops the Effect plugin's diagnostics. Effect 4.1.2. Every Effect package shares one version through the catalog
   in the root `package.json`.
 - Lint: oxlint with `@jliocsar/begone-slop` and tsgo's `recommended`, `effect-native`,
   `correctness` and `antipattern` presets. `effect-native` holds the rules banning the

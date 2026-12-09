@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "bun run --filter '@hoard/web' dev",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "effect-tsgo tsrs --noEmit",
     "test": "bun run --filter '*' --if-present test",
     "lint": "oxlint --deny-warnings --disable-nested-config",
     "lint:fix": "oxlint --fix --deny-warnings --disable-nested-config",
