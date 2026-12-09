@@ -22,7 +22,7 @@
     "lint:fix": "oxlint --fix --deny-warnings --disable-nested-config",
     "fmt": "oxfmt --disable-nested-config",
     "fmt:check": "oxfmt --check --disable-nested-config",
-    "prepare": "git config core.hooksPath .githooks && effect-tsgo patch --oxlint",
+    "prepare": "git config core.hooksPath .githooks && effect-tsgo patch --oxlint --tsrs",
     "deploy": "scripts/deploy.sh"
   },
   "devDependencies": {
@@ -32,7 +32,7 @@
     "effect": "catalog:",
     "oxfmt": "^0.76.0",
     "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "tsrs": "7.1.0-rc.2",
     "typescript": "7.1.1-rc"
   }
 }
