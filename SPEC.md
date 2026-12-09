@@ -381,18 +381,22 @@ markers, unpushed-changes guard).
 
 ## 10. Stack and ops
 
-- TypeScript 7, Effect 4.1.2. Every Effect package shares one version through the catalog
+- TypeScript 7.1, checked by tsrs (oxc's Rust port) through `effect-tsgo tsrs --noEmit`, since
+  stock tsrs drops the Effect plugin's diagnostics. Effect 4.1.2. Every Effect package shares one version through the catalog
   in the root `package.json`.
 - Lint: oxlint with `@jliocsar/begone-slop` and tsgo's `recommended`, `effect-native`,
   `correctness` and `antipattern` presets. `effect-native` holds the rules banning the
   globals Effect replaces, which `recommended` used to carry. The tsconfig's
   `allowedUnstableApis` names the unstable Effect modules hoard is built on, so a new one
   still reports.
-- `typescript`, `oxlint`, `oxlint-tsgolint` and `@effect/tsgo` are pinned exactly and bump
+- `typescript`, `oxlint`, `tsrs` and `@effect/tsgo` are pinned exactly and bump
   together: `bunx effect-tsgo unpatch --oxlint`, edit the versions, then
   `bun install --minimum-release-age 0`. `bunfig.toml` holds back anything under three days
   old and skips a young platform binary with no error. A lockfile's entries aren't
   re-checked, so the deploy's `--frozen-lockfile` install still works.
+- Type-aware lint runs on the Effect-patched tsrs (`prepare` patches it), not tsgolint: oxlint
+  picks tsrs whenever it's installed, and a stock tsrs fails with `unknown rule: effecttsgo/…`.
+  It took the lint from 22 s to 3 s on the VM.
 - Git hooks live in `.githooks` and `prepare` points `core.hooksPath` at them; the deploy
   installs with `--ignore-scripts` from a copy with no `.git`, so it never runs that. A Claude
   Code hook refuses the Bash commands that skip them. Another one lints each file an agent edits
