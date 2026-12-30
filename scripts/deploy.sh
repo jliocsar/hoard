@@ -7,7 +7,12 @@
 # loads with `bun --env-file` so `\$` escapes parse exactly as they do locally.
 set -euo pipefail
 
-HOST="${HOARD_HOST:-jc-hoard.exe.xyz}"
+if [[ -z "${HOARD_HOST:-}" ]]; then
+  echo "HOARD_HOST is not set. Set it to the VM to deploy to, e.g. HOARD_HOST=my-vm.exe.xyz bun run deploy" >&2
+  exit 1
+fi
+
+HOST="$HOARD_HOST"
 BUN_VERSION="1.4.4"
 # From https://github.com/oven-sh/bun/releases/download/bun-v$BUN_VERSION/SHASUMS256.txt.
 # Update them together with BUN_VERSION.
