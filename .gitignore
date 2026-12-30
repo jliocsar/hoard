@@ -19,3 +19,6 @@ apps/cli/dist
 
 # Local env
 .env
+
+# Alchemy deploy state
+infra/.alchemy/
